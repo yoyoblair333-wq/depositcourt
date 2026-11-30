@@ -72,6 +72,10 @@ def main():
     run.note("balance_tenant", run.read(dc, "balance_of", [tenant]))
     run.write("withdraw_landlord", "landlord", dc, "withdraw", [])
     run.write("withdraw_tenant", "tenant", dc, "withdraw", [])
+    if (run.step("withdraw_landlord") or {}).get("execution") != "SUCCESS" or \
+            (run.step("withdraw_landlord") or {}).get("result") != "MAJORITY_AGREE":
+        # studionet canceled the first try (NO_MAJORITY, no votes); send it again
+        run.write("withdraw_landlord_retry", "landlord", dc, "withdraw", [])
     run.write("withdraw_twice_must_revert", "tenant", dc, "withdraw", [])
     run.note("stats", run.read(dc, "stats", []))
     run.finish()

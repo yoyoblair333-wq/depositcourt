@@ -3,7 +3,7 @@
 import { createClient, createAccount, generatePrivateKey } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
 
-export const CONTRACT = "__CONTRACT__";
+export const CONTRACT = "0x197bC656442B3d24A450D8bf1eedCe5ba9089887";
 const RPC = "https://studio.genlayer.com/api";
 const EXPLORER = "https://explorer-studio.genlayer.com";
 const KEYS = { landlord: "depositcourt.landlord.v1", tenant: "depositcourt.tenant.v1" };
