@@ -1,0 +1,8 @@
+live/.keys.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+artifacts/
+.env
+web/node_modules/

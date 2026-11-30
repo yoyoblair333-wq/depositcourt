@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit Court · rental security deposits on GenLayer</title>
+<meta name="description" content="Security deposits held in escrow, a hard statement deadline, and disputed charges judged line by line by GenLayer validators.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <h1>Deposit Court</h1>
+  <p class="lede">Your security deposit sits in escrow, not in the landlord's account. Miss the statement deadline and it comes back automatically. Dispute a charge and GenLayer validators judge it line by line: damage with proof stays deducted, ordinary wear and tear comes back to you.</p>
+  <p class="net">GenLayer studionet (testnet) · no real money · contract <span id="addr"></span></p>
+  <p id="stats" class="muted">Reading the contract…</p>
+</header>
+<main>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Open and fund.</b> The landlord opens a lease; the tenant pays the deposit into the contract.</li>
+      <li><b>Move out.</b> Either side records move-out. The landlord's clock starts: an itemized statement is due within the lease's statement days.</li>
+      <li><b>No statement in time?</b> Anyone calls <i>Refund late</i> and the whole deposit goes to the tenant. Plain code, no judgement.</li>
+      <li><b>Statement posted.</b> Each line has an item, amount, reason and (for larger charges) a receipt link plus the total printed on it. The tenant can accept, or dispute any lines before the dispute deadline.</li>
+      <li><b>Judge.</b> Every validator fetches the receipts and classifies each disputed line as damage, cleaning, unpaid rent, wear and tear, or unclear. Code decides <span class="pill ALLOW">ALLOW</span> only for damage, cleaning or rent, and only with a verified receipt when the charge is above the lease's receipt threshold. Validators must agree on every ALLOW/DENY.</li>
+      <li><b>Withdraw.</b> Allowed charges go to the landlord, the rest to the tenant.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Leases</h2>
+    <div id="leases" class="grid"></div>
+  </section>
+  <section class="card">
+    <h2>Try the whole flow</h2>
+    <p class="muted">This page makes two test keys in your browser, one landlord and one tenant (studionet only, funded by the free test faucet). This demo contract uses a short "day" (<span id="day"></span>) so deadlines pass in minutes.</p>
+    <div class="who">
+      <p>Landlord key: <code id="me_landlord">none yet</code></p>
+      <p>Tenant key: <code id="me_tenant">none yet</code></p>
+    </div>
+    <p><button id="keys" type="button">Create / load test keys</button></p>
+    <form id="openform">
+      <label>Deposit (GEN) <input name="deposit" type="number" min="0.001" step="0.001" value="2" required></label>
+      <label>Unit <input name="label" value="Unit 4B, 12 Elm St (demo)" required></label>
+      <label>Move-in date <input name="move_in" type="date" value="2025-05-01" required></label>
+      <label>Statement days <input name="sdays" type="number" min="1" max="60" value="3" required></label>
+      <label>Dispute days <input name="ddays" type="number" min="1" max="60" value="5" required></label>
+      <label>Receipt needed over (GEN) <input name="over" type="number" min="0" step="0.001" value="0.4" required></label>
+      <button type="submit">1 · Landlord opens lease</button>
+    </form>
+    <div class="row">
+      <label>Lease id <input id="lid" type="number" min="1" value="1"></label>
+      <button data-step="fund">2 · Tenant funds</button>
+      <button data-step="move_out">3 · Tenant moves out</button>
+      <button data-step="refund_late">Refund late (anyone)</button>
+    </div>
+    <label class="wide">Itemized statement (JSON: [item, amount in wei, reason, receipt URL, receipt total])
+      <textarea id="lines"></textarea></label>
+    <div class="row"><button data-step="post_statement">4 · Landlord posts statement</button>
+      <button data-step="accept">Tenant accepts</button><button data-step="settle">Settle undisputed (anyone)</button></div>
+    <label class="wide">Tenant's dispute (JSON: {"line index": "why this charge is wrong"})
+      <textarea id="responses"></textarea></label>
+    <div class="row"><button data-step="dispute">5 · Tenant disputes</button>
+      <button data-step="judge">6 · Judge (validators)</button>
+      <button data-step="withdraw_landlord">Landlord withdraws</button>
+      <button data-step="withdraw_tenant">Tenant withdraws</button></div>
+    <p id="log" class="log" role="status"></p>
+  </section>
+</main>
+<footer>
+  <p>Source, tests and live evidence: <a href="https://github.com/yoyoblair333-wq/depositcourt">github.com/yoyoblair333-wq/depositcourt</a> · <a href="https://github.com/yoyoblair333-wq/depositcourt/blob/main/docs/LIVE_EVIDENCE.md">live evidence</a> · MIT · Not legal advice.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

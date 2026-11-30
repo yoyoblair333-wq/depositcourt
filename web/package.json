@@ -1,0 +1,10 @@
+{
+  "name": "depositcourt-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deposit Court static web app: reads the live studionet contract and runs the deposit lifecycle with two per-browser testnet burner keys.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "genlayer-js": "1.1.8" },
+  "devDependencies": { "esbuild": "0.25.11" }
+}
